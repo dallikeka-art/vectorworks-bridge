@@ -10,7 +10,7 @@ Alles läuft lokal über einen Ordner auf dem Rechner. Vectorworks wird nur akti
 | --- | --- |
 | `extension/` | Erweiterung für Claude Desktop (MCP-Server, Node) |
 | `vectorworks/` | Skript für Vectorworks und Liste der freigegebenen Funktionen |
-| `docs/` | [Projektvorlage](docs/projektvorlage.md) und [technische Hinweise](docs/technische-hinweise.md) |
+| `docs/` | [Projektvorlage](docs/projektvorlage.md), [Pflanzsymbole](docs/pflanzsymbole.md) und [technische Hinweise](docs/technische-hinweise.md) |
 
 ## Installation
 
