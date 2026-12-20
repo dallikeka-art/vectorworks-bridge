@@ -1,0 +1,63 @@
+# Objekte erzeugen 2D
+MoveTo LineTo Line Rect RectangleN Oval OvalN Arc ArcByCenter Poly Poly3D ClosePoly OpenPoly BeginPoly EndPoly AddPoint ArcTo CurveTo CurveThrough
+Locus Locus3D Symbol CreateText CreateTextBox TextOrigin BeginText EndText CreateCustomObject CreateCustomObjectN CreateCustomObjectPath
+CreateDuplicateObject HDuplicate DupSelObj Group BeginGroup EndGroup Ungroup HUngroup SymbolToGroup
+OffsetPoly OffsetPolyN OffsetPolyClosed CreatePolyline ConvertToPolygon ConvertToPolygonN ConvertToPolyline ConvertToNURBS
+AddSurface ClipSurface IntersectSurface AddSurfaceN ClipSurfaceN IntersectSurfaceN CombineIntoSurface
+CreateLinearDim CreateLinearDimN LinearDim AngularDim RadialDim DiamDim
+FillPat SetFillBack SetFillFore SetPenBack SetPenFore PenFore PenBack FillFore FillBack PenSize SetLW LW
+SetFPat SetFillColorByClass SetPenColorByClass SetFPatByClass SetLWByClass SetLSByClass SetLS SetLSN SetDashStyle
+SetOpacity SetOpacityN SetOpacityByClass SetMarker SetObjBeginningMarker SetObjEndMarker
+SetClFillBack SetClFillFore SetClPenBack SetClPenFore SetClLW SetClFPat SetClLSN SetClUseGraphic SetClOpacity
+SetFillIAxisEndPoint SetFillJAxisEndPoint SetFillOriginPoint SetObjectVariableInt SetObjectVariableReal SetObjectVariableString SetObjectVariableBoolean SetObjectVariableHandle
+GetObjectVariableInt GetObjectVariableReal GetObjectVariableString GetObjectVariableBoolean GetObjectVariableHandle
+RGBToColorIndex ColorIndexToRGB RGBToColorIndexN
+# Text
+SetText GetText SetTextSize SetTextSizeN SetTextFont SetTextFontN SetTextStyle SetTextStyleRef SetTextJust SetTextJustN SetTextVerticalAlign SetTextWidth SetTextOrientation SetTextOrientationN
+TextSize TextFont TextFace TextJust TextVerticalAlign TextRotate GetFontID GetFontName GetTextLength
+# Klassen
+NameClass ActiveClass SetClass GetClass ClassNum ClassList GetClassID SetClassUse ClassUse ShowClass HideClass GrayClass
+RenameClass ClassVisibility ClassOptions SetClassOptions SetClUseGraphic GetClUseGraphic
+GetClFillBack GetClFillFore GetClPenBack GetClPenFore GetClLW GetClFPat GetClLSN GetClOpacity
+# Ebenen
+Layer LayerRef ActLayer FLayer LLayer NextLayer PrevLayer GetLayer GetLName SetLName GetLayerByName NumLayers
+SetLayerElevation GetLayerElevation SetLayerLevelType SetScale GetLScale SetLScale Hide Show Gray LayerOptions SetLayerOptions SetLVis GetLVis
+CreateLayer MoveObjToLayer SetParent
+# Objekte abfragen
+FActLayer LActLayer FObject LObject NextObj PrevObj FSActLayer LSActLayer NextSObj FIn3D FInGroup FInLayer FInSymDef NextSymDef FSymDef
+GetType GetTypeN GetName SetName GetObject GetParent GetLayer GetSymName GetSymLoc GetSymRot GetSymLoc3D GetSymbolType
+Selected SetSelect SetDSelect SelectObj DSelectAll DSelectObj SelectAll NumSObj NumObj Count CountAll
+ForEachObject ForEachObjectInLayer ForEachObjectInList ForEachObjectAtPoint
+GetSegPt1 GetSegPt2 GetBBox GetBBoxN HCenter GetLocPt GetLocus3D GetLocus GetRect GetBBox3D Get2DPt GetPolyPt GetPolylineVertex GetVertNum GetPolyPt3D
+GetVertexVis SetPolyPt SetPolylineVertex InsertVertex DeleteVertex SetPolyClosed IsPolyClosed GetPolyDirection SetPolyDirection
+HArea HArea2 HPerim HPerim2 HLength HLength2 HHeight HWidth HAngle HAngleN GetArcInfo GetArcInfoN Area Perim Length
+ObjAreaN ObjArea ObjSurfaceArea CalcSurfaceArea GetPerimN
+GetFillBack GetFillFore GetPenBack GetPenFore GetLW GetFPat GetLS GetLSN GetOpacity GetOpacityN GetMarker
+GetTextOrientation GetObjectUuid GetDescriptionText SetDescriptionText
+IsObjectFlipped Distance Distance3D AngBetweenVec Vec2Ang Ang2Vec Norm UnitVec DotProduct CrossProduct PtInPoly PtInRect
+# Bearbeiten
+HMove HMoveN Move MoveObjs Move3D Move3DObj HRotate RotateN Rotate Rotate3D HScale2D HScale3D HMirror MirrorN Mirror FlipHor FlipVert
+SetSegPt1 SetSegPt2 SetArc SetArcAngle SetRect SetLocPt SetSymLoc SetSymRot ResetObject ResetBBox
+HDelete DelObject DeleteObjs DelSelObj Dispose
+SetRot3D GetRot3D Set3DRot
+# Datensätze / Daten
+NewField GetRField SetRField SetRecord DelRecord NumRecords GetRecord GetFldName GetFldType NumFields GetFldFlag DefineRecord NewRecord
+Eval EvalStr GetPluginName IsPluginFormat GetCustomObjectInfo GetParametricRecord
+# Arbeitsblätter (lesen/schreiben in Zellen)
+GetWSFromImage GetWSCellValue GetWSCellString GetWSCellFormula SetWSCellFormula SetWSCellFormulaN GetWSRowColumnCount InsertWSRows InsertWSColumns
+CreateWS CreateWSImage RecalculateWS GetWSPlacement SetWSPlacement
+# Gelände/Landmark/Hardscape über Plug-in-Objekte
+CreateCustomObject CreateCustomObjectN SetObjectVariableInt GetObjectVariableInt
+# Höhen, 3D-Basis
+HExtrude BeginXtrd EndXtrd Extrude BeginSweep EndSweep CreateContourCurves GetZ SetZ Set3DInfo Get3DInfo GetPlanarRef SetPlanarRef SetPlanarRefIDToGround
+# Darstellung und Info
+ReDraw ReDrawAll ReDrawAllN RedrawSelection Message ClrMessage AlrtDialog SysBeep GetUnits GetPrefReal GetPrefInt GetPrefBoolean GetPrefString GetFName
+Num2Str Num2StrF Str2Num Concat Copy Len Pos UprString LowerString Chr Ord Date Now Random
+Layer ActSymDef ActiveSymDef SymDefNum
+EnableUndo SetUndoBehavior AddUndoObj
+
+# ergänzt 0.2.1
+LNewObj GetUnits NumSelectedObjects SetClassN GetClassN
+
+# ergänzt 0.9.0 (Praxistest LF 3)
+HMoveForward HMoveBackward GetVectorFill SetVectorFill BuildResourceList GetNameFromResourceList ResourceListSize GetResourceFromList GetObjectByUuid GetCVis GetOriginInDocUnits GetOrigin

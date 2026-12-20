@@ -1,0 +1,8 @@
+.DS_Store
+node_modules/
+*.mcpb
+# Laufzeitdaten: enthalten Projektdaten und lokale Pfade
+protokoll*.jsonl*
+queue/
+ergebnisse/
+*.vwx

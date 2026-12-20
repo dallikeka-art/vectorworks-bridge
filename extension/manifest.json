@@ -1,0 +1,117 @@
+{
+  "manifest_version": "0.3",
+  "name": "vectorworks-bridge",
+  "display_name": "Vectorworks-Bridge (GaLaBau)",
+  "version": "0.11.0",
+  "description": "Verbindet Claude mit der geöffneten Vectorworks-Zeichnung. Lesen und Neuzeichnen laufen per Tastendruck, Änderungen an Bestehendem nur nach Freigabe.",
+  "long_description": "Claude legt Aufträge (Vectorworks-Python mit vs.*) im Bridge-Ordner %LOCALAPPDATA%\\VW-Claude-Bridge ab. Vectorworks zeigt jeden Auftrag erst an, wenn du dort claude_ausfuehren.py startest, mit Beschreibung, vollständigem Code, Plan und Erstellzeit, und führt ihn nur nach 'Ausführen' aus. Code wird vor der Ausführung geprüft (AST- und vs-Allowlist). Alle Aufträge und Ergebnisse stehen in protokoll.jsonl.",
+  "author": {
+    "name": "Julian"
+  },
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/server/index.js"
+      ],
+      "env": {
+        "VW_BRIDGE_DIR": "${user_config.bridge_dir}",
+        "VW_WAIT_SECONDS": "${user_config.wartezeit}",
+        "VW_TOAST": "${user_config.benachrichtigung}"
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "vw_plan_info",
+      "description": "Planübersicht lesen (Datei, Ebenen, Klassen, aktive Ebene/Klasse)"
+    },
+    {
+      "name": "vw_objekte_lesen",
+      "description": "Objekte mit Filter auslesen (Klasse, Ebene, aktivierte)"
+    },
+    {
+      "name": "vw_klasse_anlegen",
+      "description": "Neue Klasse anlegen"
+    },
+    {
+      "name": "vw_ebene_anlegen",
+      "description": "Neue Konstruktionsebene anlegen"
+    },
+    {
+      "name": "vw_zeichnen",
+      "description": "2D-Elemente zeichnen (Linie, Polylinie, Fläche, Rechteck, Kreis, Text) in Metern"
+    },
+    {
+      "name": "vw_mengen_auswerten",
+      "description": "Flächen, Längen und Anzahlen je Klasse oder Ebene auswerten"
+    },
+    {
+      "name": "vw_vermessungspunkte",
+      "description": "Vermessungspunkte (Stake Object) aus einer Punktliste setzen"
+    },
+    {
+      "name": "vw_pflanzen_setzen",
+      "description": "Landmark-Pflanzen an Positionen setzen"
+    },
+    {
+      "name": "vw_pflanzliste",
+      "description": "Pflanzliste aus den Pflanzenobjekten erstellen"
+    },
+    {
+      "name": "vw_code_pruefen",
+      "description": "Code ohne Ausführung prüfen"
+    },
+    {
+      "name": "vw_schraffurflaeche",
+      "description": "Fläche mit Schraffur (Legende, Ressource oder Klasse), auch mit Löchern"
+    },
+    {
+      "name": "vw_stauden_aussparen",
+      "description": "Staudengruppen in einer Schraffurfläche abgerundet aussparen"
+    },
+    {
+      "name": "vw_python_ausfuehren",
+      "description": "Vectorworks-Python-Code in der geöffneten Zeichnung ausführen"
+    },
+    {
+      "name": "vw_ergebnis_abholen",
+      "description": "Späteres Ergebnis eines Auftrags abholen"
+    }
+  ],
+  "user_config": {
+    "bridge_dir": {
+      "type": "directory",
+      "title": "Bridge-Ordner",
+      "description": "Leer lassen für den Standard %LOCALAPPDATA%\\VW-Claude-Bridge. Muss derselbe Ordner sein wie im Vectorworks-Skript.",
+      "required": false
+    },
+    "wartezeit": {
+      "type": "number",
+      "title": "Wartezeit in Sekunden",
+      "description": "So lange wartet Claude, bis du den Auftrag in Vectorworks auslöst. Danach wird er zurückgezogen.",
+      "default": 120,
+      "min": 10,
+      "max": 600,
+      "required": false
+    },
+    "benachrichtigung": {
+      "type": "boolean",
+      "title": "Windows-Benachrichtigung",
+      "description": "Zeigt „Auftrag wartet“, wenn ein Auftrag nach 3 s noch nicht in Vectorworks übernommen wurde.",
+      "default": true,
+      "required": false
+    }
+  },
+  "compatibility": {
+    "platforms": [
+      "win32"
+    ],
+    "runtimes": {
+      "node": ">=18.0.0"
+    }
+  },
+  "license": "UNLICENSED"
+}
