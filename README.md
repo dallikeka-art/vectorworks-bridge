@@ -14,24 +14,20 @@ Alles läuft lokal über einen Ordner auf dem Rechner. Vectorworks wird nur akti
 
 ## Installation
 
-Voraussetzungen: Vectorworks 2026, Claude Desktop und zum Bauen der Erweiterung Node.js ab Version 18.
+Voraussetzungen: Vectorworks 2026 und Claude Desktop.
+
+Die drei benötigten Dateien liegen fertig unter [Releases](https://github.com/dallikeka-art/vectorworks-bridge/releases): `vectorworks-bridge.mcpb`, `claude_ausfuehren.py` und `vs_erlaubt.txt`.
 
 ### 1. Bridge-Ordner anlegen
 
 - **macOS:** `~/Library/Application Support/VW-Claude-Bridge`
 - **Windows:** `%LOCALAPPDATA%\VW-Claude-Bridge`
 
-Beide Dateien aus `vectorworks/` dorthin kopieren.
+`claude_ausfuehren.py` und `vs_erlaubt.txt` dorthin kopieren.
 
-### 2. Erweiterung bauen und installieren
+### 2. Erweiterung installieren
 
-```bash
-cd extension
-npm install --omit=dev
-npx @anthropic-ai/mcpb pack . ../vectorworks-bridge.mcpb
-```
-
-Die Datei `vectorworks-bridge.mcpb` in Claude Desktop unter Einstellungen > Erweiterungen > Erweiterte Einstellungen installieren. Das Feld „Bridge-Ordner“ leer lassen.
+`vectorworks-bridge.mcpb` in Claude Desktop unter Einstellungen > Erweiterungen > Erweiterte Einstellungen installieren. Das Feld „Bridge-Ordner“ leer lassen.
 
 ### 3. Menübefehl in Vectorworks anlegen
 
@@ -79,6 +75,16 @@ Einen Plan öffnen, in Claude „Lies die Plan-Info“ schreiben und das Tastenk
 | Falscher Plan geöffnet | Den genannten Plan nach vorne holen. Nach „Speichern unter“ die Plan-Info neu lesen |
 | Funktion nicht freigegeben | Funktion prüfen und bei Bedarf in `vs_erlaubt.txt` ergänzen |
 | Pflanze oder Stil nicht gefunden | Eine Pflanze dieser Art einmal von Hand setzen |
+
+## Selbst bauen
+
+Dafür wird Node.js ab Version 18 benötigt.
+
+```bash
+cd extension
+npm ci --omit=dev
+npx @anthropic-ai/mcpb pack . ../vectorworks-bridge.mcpb
+```
 
 ## Lizenz
 
