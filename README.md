@@ -82,4 +82,4 @@ Einen Plan öffnen, in Claude „Lies die Plan-Info“ schreiben und das Tastenk
 
 ## Lizenz
 
-Eine Open-Source-Lizenz ist bisher nicht festgelegt.
+[MIT](LICENSE)

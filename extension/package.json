@@ -2,6 +2,7 @@
   "name": "vectorworks-bridge",
   "version": "0.5.0",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "main": "server/index.js",
   "dependencies": {
