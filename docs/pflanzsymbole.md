@@ -10,7 +10,7 @@ Im Programmordner von Vectorworks:
 
 `Bibliotheken/Pflanzen/2D-Symbole/Schematisch/Schematisch.vwx`
 
-Unter macOS ist der Programmordner normalerweise `/Applications/Vectorworks 2026`.
+Unter macOS ist der Programmordner normalerweise `/Applications/Vectorworks 2026`. Fehlt die Datei dort, erscheinen die Symbole im Online-Teil des Zubehör-Managers.
 
 ## Symbole in den Plan holen
 
@@ -18,7 +18,9 @@ Unter macOS ist der Programmordner normalerweise `/Applications/Vectorworks 2026
 2. In den Vectorworks-Bibliotheken zu Pflanzen > 2D-Symbole > Schematisch gehen.
 3. Die gewünschten Symbole in den geöffneten Plan importieren.
 
-Die Bridge kann Zubehör nach Freigabe auch per Skript importieren (`vs.BuildResourceList2`, `vs.ImportResourceToCurrentFile`). Erprobt ist das bisher nur mit Schraffuren, nicht mit Pflanzsymbolen.
+**Dieser Schritt geht nur von Hand.** Im Test fand die Bridge die „Staude sw“-Symbole in keiner der durchsuchten Bibliotheken. Am besten gleich ein paar mehr importieren, als du Stauden hast.
+
+Schraffuren aus der lokalen Bibliothek kann die Bridge dagegen nach Freigabe selbst importieren (`vs.BuildResourceList2`, `vs.ImportResourceToCurrentFile`).
 
 ## Symbole mit Claude setzen
 
