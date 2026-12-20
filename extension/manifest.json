@@ -1,10 +1,10 @@
 {
   "manifest_version": "0.3",
   "name": "vectorworks-bridge",
-  "display_name": "Vectorworks-Bridge (GaLaBau)",
-  "version": "0.11.0",
+  "display_name": "Vectorworks-Bridge (GaLaBau, Mac + Windows)",
+  "version": "0.11.0-mac.1",
   "description": "Verbindet Claude mit der geöffneten Vectorworks-Zeichnung. Lesen und Neuzeichnen laufen per Tastendruck, Änderungen an Bestehendem nur nach Freigabe.",
-  "long_description": "Claude legt Aufträge (Vectorworks-Python mit vs.*) im Bridge-Ordner %LOCALAPPDATA%\\VW-Claude-Bridge ab. Vectorworks zeigt jeden Auftrag erst an, wenn du dort claude_ausfuehren.py startest, mit Beschreibung, vollständigem Code, Plan und Erstellzeit, und führt ihn nur nach 'Ausführen' aus. Code wird vor der Ausführung geprüft (AST- und vs-Allowlist). Alle Aufträge und Ergebnisse stehen in protokoll.jsonl.",
+  "long_description": "Claude legt Aufträge (Vectorworks-Python mit vs.*) im Bridge-Ordner ab: auf dem Mac ~/Library/Application Support/VW-Claude-Bridge, unter Windows %LOCALAPPDATA%\\VW-Claude-Bridge. Vectorworks zeigt jeden Auftrag erst an, wenn du dort claude_ausfuehren.py startest, mit Beschreibung, vollständigem Code, Plan und Erstellzeit, und führt ihn nur nach 'Ausführen' aus. Code wird vor der Ausführung geprüft (AST- und vs-Allowlist). Alle Aufträge und Ergebnisse stehen in protokoll.jsonl. Mac-Anpassung auf Basis von Version 0.11.0 von Julian.",
   "author": {
     "name": "Julian"
   },
@@ -85,7 +85,7 @@
     "bridge_dir": {
       "type": "directory",
       "title": "Bridge-Ordner",
-      "description": "Leer lassen für den Standard %LOCALAPPDATA%\\VW-Claude-Bridge. Muss derselbe Ordner sein wie im Vectorworks-Skript.",
+      "description": "Leer lassen für den Standard (Mac: ~/Library/Application Support/VW-Claude-Bridge, Windows: %LOCALAPPDATA%\\VW-Claude-Bridge). Muss derselbe Ordner sein wie im Vectorworks-Skript.",
       "required": false
     },
     "wartezeit": {
@@ -99,14 +99,15 @@
     },
     "benachrichtigung": {
       "type": "boolean",
-      "title": "Windows-Benachrichtigung",
-      "description": "Zeigt „Auftrag wartet“, wenn ein Auftrag nach 3 s noch nicht in Vectorworks übernommen wurde.",
+      "title": "Benachrichtigung „Auftrag wartet“",
+      "description": "Zeigt eine Mitteilung (Mac) bzw. einen Windows-Hinweis, wenn ein Auftrag nach 3 s noch nicht in Vectorworks übernommen wurde.",
       "default": true,
       "required": false
     }
   },
   "compatibility": {
     "platforms": [
+      "darwin",
       "win32"
     ],
     "runtimes": {

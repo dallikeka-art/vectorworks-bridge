@@ -1,7 +1,9 @@
 # -*- coding: utf-8 -*-
-# Claude-Bridge für Vectorworks (v0.11.1) – Knopfdruck-Modus mit Sammelfreigabe
+# Claude-Bridge für Vectorworks (v0.11.1-mac) – Knopfdruck-Modus mit Sammelfreigabe
+# Mac-Anpassung: Bridge-Ordner unter macOS, Plan-Namensvergleich Unicode-normalisiert.
 #
-# Ablauf: Claude legt Aufträge in %LOCALAPPDATA%\VW-Claude-Bridge\queue ab.
+# Ablauf: Claude legt Aufträge im Bridge-Ordner unter queue ab
+# (Mac: ~/Library/Application Support/VW-Claude-Bridge, Windows: %LOCALAPPDATA%\VW-Claude-Bridge).
 # Wenn du dieses Skript startest (Tastenkürzel), werden
 #  - fest in DIESEM Skript hinterlegte Lese-Skripte (z. B. Planübersicht)
 #    ohne Dialog ausgeführt; sie ändern nichts und enthalten keinen fremden Code,
@@ -17,12 +19,20 @@ import datetime
 import json
 import math
 import os
+import sys
 import traceback
+import unicodedata
 
 import vs
 
-BRIDGE_DIR = os.environ.get('VW_BRIDGE_DIR') or os.path.join(
-    os.environ.get('LOCALAPPDATA', os.path.expanduser(r'~\AppData\Local')), 'VW-Claude-Bridge')
+def _standard_bridge_dir():
+    if sys.platform == 'darwin':
+        return os.path.join(os.path.expanduser('~'), 'Library', 'Application Support', 'VW-Claude-Bridge')
+    return os.path.join(
+        os.environ.get('LOCALAPPDATA', os.path.expanduser(r'~\AppData\Local')), 'VW-Claude-Bridge')
+
+
+BRIDGE_DIR = os.environ.get('VW_BRIDGE_DIR') or _standard_bridge_dir()
 QUEUE_DIR = os.path.join(BRIDGE_DIR, 'queue')
 ALLOWLIST_DATEI = os.path.join(BRIDGE_DIR, 'vs_erlaubt.txt')
 MAX_RANGE = 100000
@@ -55,7 +65,9 @@ GESPERRTE_VS_TEILE = ('file', 'export', 'import', 'save', 'menu', 'open', 'close
 ERLAUBTE_VS_TROTZ_SPERRBEGRIFF = {'GetPrefReal', 'GetPrefInt', 'GetPrefBoolean', 'GetPrefString',
                                   'GetFName', 'IsPolyClosed', 'OpenPoly', 'ClosePoly',
                                   'SetPolyClosed', 'IsPluginFormat', 'GetPluginName',
-                                  'CreateCustomObjectPath'}
+                                  'CreateCustomObjectPath',
+                                  # Symbol-Import aus dem Zubehör-Manager (läuft nur mit Freigabe-Dialog)
+                                  'ImportResourceToCurrentFile'}
 
 
 # Diese Funktionen lesen nur oder erzeugen NEUE Objekte/Klassen/Ebenen. Aufträge,
@@ -73,6 +85,7 @@ EndPoly AddPoint ArcTo Locus Symbol CreateText TextOrigin BeginText EndText Crea
 CreateCustomObjectN CreatePolyline LinearDim CreateLinearDim CreateLinearDimN
 NameClass Layer ReDraw ReDrawAll Message ClrMessage
 GetVectorFill BuildResourceList GetNameFromResourceList ResourceListSize GetResourceFromList
+BuildResourceList2 GetActualNameFromResourceList
 GetObjectUuid GetObjectByUuid GetCVis GetLVis GetOrigin GetOriginInDocUnits GetFillFore GetFillBack
 GetFPat GetPenFore GetPenBack GetLW GetLS GetLSN GetPolylineVertex IsPolyClosed GetBBoxN HAngle GetLScale
 GetFillPat GetPenPat GetOpacity GetObjectVariableInt GetObjectVariableReal GetObjectVariableString
@@ -1557,7 +1570,8 @@ def vorpruefung(job, allowlist, plan):
     ist_lesen = bool(werkzeug) and werkzeug in FESTE_WERKZEUGE and FESTE_WERKZEUGE[werkzeug][1] == 'lesen'
     if not ist_lesen and not erwartet:
         return 'Kein Plan-Dateiname angegeben. Nicht ausgeführt.', set()
-    if erwartet and erwartet.lower() != plan.lower():
+    # macOS liefert Umlaute in Dateinamen oft zerlegt (NFD), Claude schickt sie zusammengesetzt (NFC).
+    if erwartet and unicodedata.normalize('NFC', erwartet).lower() != unicodedata.normalize('NFC', plan).lower():
         return "Falscher Plan geöffnet: erwartet '%s', geöffnet ist '%s'. Nicht ausgeführt." % (erwartet, plan), set()
     bis = zeit_lesen(job.get('gueltig_bis', ''))
     if bis is None or datetime.datetime.now(datetime.timezone.utc) > bis:

@@ -61,3 +61,6 @@ LNewObj GetUnits NumSelectedObjects SetClassN GetClassN
 
 # ergänzt 0.9.0 (Praxistest LF 3)
 HMoveForward HMoveBackward GetVectorFill SetVectorFill BuildResourceList GetNameFromResourceList ResourceListSize GetResourceFromList GetObjectByUuid GetCVis GetOriginInDocUnits GetOrigin
+
+# ergänzt 11.12.2026: Symbole aus dem Zubehör-Manager auflisten (ohne Dialog) und importieren (nur mit Freigabe-Dialog)
+BuildResourceList2 GetActualNameFromResourceList ImportResourceToCurrentFile

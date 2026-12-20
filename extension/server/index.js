@@ -11,13 +11,20 @@ import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js"
 import { z } from "zod";
 import fs from "node:fs";
 import path from "node:path";
+import os from "node:os";
 import crypto from "node:crypto";
 import { spawn } from "node:child_process";
 
-const VERSION = "0.11.0";
+const VERSION = "0.11.0-mac";
 
+// Standard-Bridge-Ordner je Betriebssystem:
+//   Windows: %LOCALAPPDATA%\VW-Claude-Bridge
+//   macOS:   ~/Library/Application Support/VW-Claude-Bridge
 function defaultBridgeDir() {
-  const local = process.env.LOCALAPPDATA || path.join(process.env.USERPROFILE || "", "AppData", "Local");
+  if (process.platform === "darwin") {
+    return path.join(os.homedir(), "Library", "Application Support", "VW-Claude-Bridge");
+  }
+  const local = process.env.LOCALAPPDATA || path.join(process.env.USERPROFILE || os.homedir(), "AppData", "Local");
   return path.join(local, "VW-Claude-Bridge");
 }
 const envDir = (process.env.VW_BRIDGE_DIR || "").trim();
@@ -32,11 +39,21 @@ const TOAST = !["0", "false", "nein"].includes(String(process.env.VW_TOAST || "t
 const TOAST_DELAY_MS = 3000;
 let letzterToast = 0;
 
-// Windows-Benachrichtigung „Auftrag wartet“ (fester Text, keine Daten aus dem Auftrag).
+// Benachrichtigung „Auftrag wartet“ (fester Text, keine Daten aus dem Auftrag).
+// macOS: Mitteilungszentrale über osascript, Windows: Toast über PowerShell.
 function zeigeToast() {
-  if (!TOAST || process.platform !== "win32") return;
+  if (!TOAST || !["win32", "darwin"].includes(process.platform)) return;
   if (Date.now() - letzterToast < 20000) return;
   letzterToast = Date.now();
+  if (process.platform === "darwin") {
+    try {
+      const kind = spawn("/usr/bin/osascript", ["-e",
+        'display notification "Auftrag wartet – bitte in Vectorworks das Tastenkürzel drücken." with title "Vectorworks-Bridge" sound name "Glass"'],
+        { stdio: "ignore", detached: false });
+      kind.on("error", () => {});
+    } catch {}
+    return;
+  }
   const ps =
     "[Windows.UI.Notifications.ToastNotificationManager, Windows.UI.Notifications, ContentType = WindowsRuntime] > $null;" +
     "$t = [Windows.UI.Notifications.ToastNotificationManager]::GetTemplateContent([Windows.UI.Notifications.ToastTemplateType]::ToastText02);" +
